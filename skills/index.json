@@ -1,0 +1,19 @@
+{
+  "skills": [
+    {
+      "name": "coding",
+      "version": "1",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "code-review",
+      "version": "1",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "adr-writing",
+      "version": "1",
+      "files": ["SKILL.md"]
+    }
+  ]
+}
