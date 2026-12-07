@@ -9,7 +9,7 @@ Review the requested diff or code against its requirements and the five categori
 
 ## Approval rubric
 
-1. **Scope and simplicity.** Confirm the change implements the requested behavior, including relevant failure cases, without speculative flags, configuration, or patterns. Flag opaque control flow and hard-to-read one-liners when they obscure behavior.
+1. **Scope and simplicity.** Confirm the change implements the requested behavior, including relevant failure cases, without speculative flags, configuration, or patterns. Flag opaque control flow and hard-to-read one-liners when they obscure behavior. Reject any comment or docstring the change adds; the fix is a clearer name, a named helper, or a named constant. Only machine-read directives the tooling requires are allowed, such as a shebang or a linter or type-checker suppression.
 2. **Control flow.** Verify preconditions, null handling, and permission checks happen before side effects. Reject more than two nested control-flow blocks (`if`, loops, `try`, or equivalent); sibling branches are at the same depth. Business and configuration literals belong in named module-level `UPPER_SNAKE_CASE` constants, not ordinary structural values such as a zero-based index.
 3. **Function contracts.** Reject mixed responsibilities, hidden mutations behind names such as `get`, `calculate`, `is`, or `validate`, and more than three parameters on functions the change designs. Use 25–30 lines as a cue to inspect responsibility, not as a reason to reject by itself. Framework-owned signatures do not count as new function designs. Verify that business logic receives external clients rather than constructing them.
 4. **Boundaries and reuse.** Check that I/O, domain rules, and persistence stay separate. Reject shared abstractions introduced before three occurrences with the same intent. A private helper that names a step or reduces nesting is not a shared abstraction. Prefer composition and flag navigation through another object's internals when a direct input would remove that coupling.
@@ -17,7 +17,7 @@ Review the requested diff or code against its requirements and the five categori
 
 ## Verdict and output
 
-Use the following headings and labels exactly. Do not add a greeting or closing. Use `REJECTED` for any confirmed moderate or severe violation. Exceeding the nesting or parameter limits, mixing responsibilities, using magic business values, and hiding side effects are always blocking. If missing code or requirements prevent approval, use `REJECTED` and state what is missing instead of inventing a defect. Use `APPROVED` only after reviewing every applicable category and finding no blocking violation.
+Use the following headings and labels exactly. Do not add a greeting or closing. Use `REJECTED` for any confirmed moderate or severe violation. Exceeding the nesting or parameter limits, mixing responsibilities, using magic business values, hiding side effects, and adding comments are always blocking. If missing code or requirements prevent approval, use `REJECTED` and state what is missing instead of inventing a defect. Use `APPROVED` only after reviewing every applicable category and finding no blocking violation.
 
 ### Verdict: [APPROVED / REJECTED]
 
