@@ -1,6 +1,6 @@
 # jagents
 
-Three AI coding-agent prompts and the skills they load: one agent writes code, one reviews it, and one writes Architecture Decision Records (ADRs).
+Four AI coding-agent prompts and the skills they load: one agent writes code, one reviews it, one writes Architecture Decision Records (ADRs), and one reviews the ADRs.
 
 ## What is inside
 
@@ -10,7 +10,8 @@ Each agent loads one skill. The skill holds the rules; the agent holds the role 
 | :--- | :--- | :--- |
 | [`coder`](./agents/coder.md) | [`coding`](./skills/coding/SKILL.md) | Implements a feature, fix, or refactor from an approved plan. Returns a short `### Design Decisions` list and the checks it ran. Never reviews its own work. |
 | [`code-reviewer`](./agents/code-reviewer.md) | [`code-review`](./skills/code-review/SKILL.md) | Reviews what `coder` changed against the requirements. Returns `APPROVED` or `REJECTED` with one concrete correction per finding. Cannot edit files. |
-| [`adr-writer`](./agents/adr-writer.md) | [`adr-writing`](./skills/adr-writing/SKILL.md) | Drafts, reviews, or edits an ADR of about one page in five sections, then runs one pass for plain tone and no repeated explanations. Edits only `.md`, `.mdx`, and `.txt`. |
+| [`adr-writer`](./agents/adr-writer.md) | [`adr-writing`](./skills/adr-writing/SKILL.md) | Drafts or edits an ADR in six numbered sections, plain and direct, then runs one pass for plain tone and no repeated explanations. Never reviews its own work. Edits only `.md`, `.mdx`, and `.txt`. |
+| [`adr-reviewer`](./agents/adr-reviewer.md) | [`adr-writing`](./skills/adr-writing/SKILL.md) | Reviews what `adr-writer` wrote as a cold reader. Returns `APPROVED` or `REJECTED` with one concrete fix per finding. Cannot edit files. |
 
 [`skills/index.json`](./skills/index.json) lists the three skills as an OpenCode HTTP skill catalog.
 
@@ -21,6 +22,12 @@ Each agent loads one skill. The skill holds the rules; the agent holds the role 
 3. If the verdict is `REJECTED`, send the required corrections back to the same `coder` session, then review the new diff.
 
 Both agents check code against the same five rules: scope and simplicity, control flow, function contracts, boundaries and reuse, and errors and completeness. For example, a function with a third level of nested `if` blocks is a blocking finding.
+
+## How the ADR loop works
+
+1. Send `adr-writer` the problem, the decision, and the audience.
+2. Send `adr-reviewer` the resulting ADR. For an edit, also send the original.
+3. If the verdict is `REJECTED`, send the fixes back to the same `adr-writer` session, then review the new version.
 
 ## Installation
 
