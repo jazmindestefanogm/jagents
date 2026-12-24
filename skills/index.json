@@ -1,17 +1,17 @@
 {
   "skills": [
     {
-      "name": "coding",
+      "name": "clean-architecture",
       "version": "1",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "coding",
+      "version": "2",
       "files": ["SKILL.md"]
     },
     {
       "name": "code-review",
-      "version": "1",
-      "files": ["SKILL.md"]
-    },
-    {
-      "name": "adr-writing",
       "version": "2",
       "files": ["SKILL.md"]
     }

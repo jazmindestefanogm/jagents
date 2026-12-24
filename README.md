@@ -1,20 +1,18 @@
 # jagents
 
-Five AI coding-agent prompts and the skills they load: one agent writes code, one reviews it, one writes Architecture Decision Records (ADRs), one reviews the ADRs, and one reviews system architecture.
+Three AI coding-agent prompts and the skills they load: one agent writes code, one reviews it, and one reviews system architecture.
 
 ## What is inside
 
-Most agents load one skill. The skill holds the rules; the agent holds the role and its permissions. `architect` loads no skill: its rules live in the agent file.
+The skills hold the rules; each agent holds its role and permissions. `coder`, `code-reviewer`, and `architect` also load the shared [`clean-architecture`](./skills/clean-architecture/SKILL.md) skill, so install it with them.
 
 | Agent | Skill | What it does |
 | :--- | :--- | :--- |
 | [`coder`](./agents/coder.md) | [`coding`](./skills/coding/SKILL.md) | Implements a feature, fix, or refactor from an approved plan. Returns a short `### Design Decisions` list and the checks it ran. Never reviews its own work. |
 | [`code-reviewer`](./agents/code-reviewer.md) | [`code-review`](./skills/code-review/SKILL.md) | Reviews what `coder` changed against the requirements. Returns `APPROVED` or `REJECTED` with one concrete correction per finding. Cannot edit files. |
-| [`adr-writer`](./agents/adr-writer.md) | [`adr-writing`](./skills/adr-writing/SKILL.md) | Drafts or edits an ADR in six numbered sections, plain and direct, then runs one pass for plain tone and no repeated explanations. Never reviews its own work. Edits only `.md`, `.mdx`, and `.txt`. |
-| [`adr-reviewer`](./agents/adr-reviewer.md) | [`adr-writing`](./skills/adr-writing/SKILL.md) | Reviews what `adr-writer` wrote as a cold reader. Returns `APPROVED` or `REJECTED` with one concrete fix per finding. Cannot edit files. |
-| [`architect`](./agents/architect.md) | none | Reviews whether a system is built right, not whether it works. Checks SOLID principles and architecture smells, grades the system, and gives an incremental migration path for anything rated Needs Improvement or Poor. Lists bugs, security, and performance issues as out-of-scope findings instead of fixing them. Never hands work to another agent. Cannot edit files. |
+| [`architect`](./agents/architect.md) | [`clean-architecture`](./skills/clean-architecture/SKILL.md) | Reviews whether a system is built right, not whether it works. Checks SOLID principles and architecture smells, grades the system, and gives an incremental migration path for anything rated Needs Improvement or Poor. Lists bugs, security, and performance issues as out-of-scope findings instead of fixing them. Never hands work to another agent. Cannot edit files. |
 
-[`skills/index.json`](./skills/index.json) lists the three skills as an OpenCode HTTP skill catalog.
+[`skills/index.json`](./skills/index.json) lists the skills as an OpenCode HTTP skill catalog.
 
 ## How the code loop works
 
@@ -22,13 +20,7 @@ Most agents load one skill. The skill holds the rules; the agent holds the role 
 2. Send `code-reviewer` the resulting diff and the same requirements.
 3. If the verdict is `REJECTED`, send the required corrections back to the same `coder` session, then review the new diff.
 
-Both agents check code against the same five rules: scope and simplicity, control flow, function contracts, boundaries and reuse, and errors and completeness. For example, a function with a third level of nested `if` blocks is a blocking finding.
-
-## How the ADR loop works
-
-1. Send `adr-writer` the problem, the decision, and the audience.
-2. Send `adr-reviewer` the resulting ADR. For an edit, also send the original.
-3. If the verdict is `REJECTED`, send the fixes back to the same `adr-writer` session, then review the new version.
+Both agents check code against the same six rules: scope and simplicity, control flow, function contracts, boundaries and reuse, errors and completeness, and SOLID. For example, a function with a third level of nested `if` blocks is a blocking finding.
 
 ## How to brief `architect`
 
@@ -66,7 +58,7 @@ mkdir -p ~/.config/opencode/agents
 cp /tmp/jagents/agents/*.md ~/.config/opencode/agents/
 ```
 
-To use local skills instead of the catalog, also copy `skills/coding`, `skills/code-review`, and `skills/adr-writing` into `~/.config/opencode/skills/`.
+To use local skills instead of the catalog, also copy `skills/clean-architecture`, `skills/coding`, and `skills/code-review` into `~/.config/opencode/skills/`.
 
 ### Claude Code and other agents
 
@@ -74,7 +66,7 @@ The skills use the standard `SKILL.md` layout:
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -R /tmp/jagents/skills/{coding,code-review,adr-writing} ~/.claude/skills/
+cp -R /tmp/jagents/skills/{clean-architecture,coding,code-review} ~/.claude/skills/
 ```
 
 For the agents, copy the Markdown body below the YAML frontmatter into your tool's subagent format.
